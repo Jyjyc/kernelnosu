@@ -45,18 +45,6 @@ static int denied(void)
 int main(int argc, const char **argv, const char **envp)
 {
 	unsigned long result = 0;
-	
-	int is_data = !strnmatch(argv[0], "/data", 5);
-	
-	if (argc >= 2 && is_data
-		&& !strnmatch(argv[1], "--disable-sucompat", 19)) { 
-		syscall(SYS_prctl, 0xdeadbeef, 15L, 0L, 0L, (unsigned long) &result);
-		return 0;
-	}
-
-	// if its called from /data/adb, dont continue!
-	if (is_data)
-	 	return denied();
 
 	syscall(SYS_prctl, 0xdeadbeef, 0L, 0L, 0L, (unsigned long) &result);
 	if (result != 0xdeadbeef)
